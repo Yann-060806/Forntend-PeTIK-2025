@@ -6,6 +6,8 @@ import Kategori from "./pages/Kategori/Kategori";
 import DashboardLayout from "./pages/DashboardLayout/DashboardLayout";
 import AddKategori from "./pages/Kategori/AddKategori";
 import Produk from "./pages/Produk/Produk";
+import EditKategori from "./pages/Kategori/EditKategori";
+import AddProduk from "./pages/Produk/AddProduk";
 function App() {
   return (
     <>
@@ -20,15 +22,16 @@ function App() {
 
           {/* Produk */}
           <Route path="/dashboard/produk" element={<Produk />} />
-          <Route
-            path="/dashboard/produk/add"
-            element={<h1>Tambah Produk</h1>}
-          />
+          <Route path="/dashboard/produk/add" element={<AddProduk />} />
           <Route path="/dashboard/produk/edit" element={<h1>Edit Produk</h1>} />
 
           {/* Jenis Produk */}
           <Route path="/dashboard/kategori" element={<Kategori />} />
           <Route path="/dashboard/kategori/add" element={<AddKategori />} />
+          <Route
+            path="/dashboard/kategori/edit/:uuid"
+            element={<EditKategori />}
+          />
 
           {/* Pelanggan */}
           <Route path="/dashboard/pelanggan" element={<h1>pelanggan</h1>} />
