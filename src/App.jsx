@@ -8,6 +8,7 @@ import AddKategori from "./pages/Kategori/AddKategori";
 import Produk from "./pages/Produk/Produk";
 import EditKategori from "./pages/Kategori/EditKategori";
 import AddProduk from "./pages/Produk/AddProduk";
+import Dashboard from "./pages/Dashboard/Dashboard";
 function App() {
   return (
     <>
@@ -15,7 +16,7 @@ function App() {
         <Route path="/" element={<h1>Hello World</h1>} />
 
         <Route path="/dashboard" element={<DashboardLayout />}>
-          <Route element={<h1>Dashboard</h1>} />
+          <Route index element={<Dashboard />} />
 
           {/* Pesanan */}
           <Route path="/dashboard/pesanan" element={<h1> Pesanan</h1>} />
