@@ -9,6 +9,9 @@ import Produk from "./pages/Produk/Produk";
 import EditKategori from "./pages/Kategori/EditKategori";
 import AddProduk from "./pages/Produk/AddProduk";
 import Dashboard from "./pages/Dashboard/Dashboard";
+import Users from "./pages/Users/Users";
+import AddUsers from "./pages/Users/AddUsers";
+
 function App() {
   return (
     <>
@@ -41,7 +44,8 @@ function App() {
           <Route path="/dashboard/kartu" element={<h1>Kartu</h1>} />
 
           {/* Users */}
-          <Route path="/dashboard/users" element={<h1>Users</h1>} />
+          <Route path="/dashboard/users" element={<Users />} />
+          <Route path="/dashboard/users/add" element={<AddUsers />} />
 
           {/* History */}
           <Route path="/dashboard/history" element={<h1>History</h1>} />

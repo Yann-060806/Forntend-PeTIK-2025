@@ -55,7 +55,7 @@ const AddKategori = () => {
   };
 
   return (
-    <div>
+    <div className="user-page">
       <div className="users-header">
         <h3>Tambah Kategori</h3>
       </div>
