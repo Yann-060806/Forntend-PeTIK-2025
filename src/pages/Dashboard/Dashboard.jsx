@@ -9,6 +9,19 @@ import { TfiStatsUp } from "react-icons/tfi";
 import { IoIosWarning } from "react-icons/io";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import {
+  CartesianGrid,
+  Legend,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+  Bar,
+  BarChart,
+} from "recharts";
+import axiosInstance from "../../utils/axiosInstance";
 
 const Dashboard = () => {
   const [pesanan, setPesanan] = useState([]);
@@ -23,9 +36,9 @@ const Dashboard = () => {
   const fetchAll = async () => {
     try {
       const [resPesanan, resProduk, resPelanggan] = await Promise.all([
-        axios.get(`${import.meta.env.VITE_API_URL}/pesanan`),
-        axios.get(`${import.meta.env.VITE_API_URL}/produk`),
-        axios.get(`${import.meta.env.VITE_API_URL}/pelanggan`),
+        axiosInstance.get(`${import.meta.env.VITE_API_URL}/pesanan`),
+        axiosInstance.get(`${import.meta.env.VITE_API_URL}/produk`),
+        axiosInstance.get(`${import.meta.env.VITE_API_URL}/pelanggan`),
       ]);
 
       setPesanan(resPesanan.data.data);
@@ -66,9 +79,12 @@ const Dashboard = () => {
 
       console.log(typeof newStok);
 
-      await axios.put(`${import.meta.env.VITE_API_URL}/produk/${produk.uuid}`, {
-        stok: Number(newStok),
-      });
+      await axiosInstance.put(
+        `${import.meta.env.VITE_API_URL}/produk/${produk.uuid}`,
+        {
+          stok: Number(newStok),
+        },
+      );
       setEditStokId(null);
       setStokTambah(0);
       fetchAll();
@@ -77,6 +93,27 @@ const Dashboard = () => {
       console.log(error.response);
     }
   };
+
+  const grafikData = Array.from({ length: 7 }, (_, i) => {
+    const date = new Date(today);
+    date.setDate(date.getDate() - (6 - i));
+
+    const tgl = date.toLocaleDateString("id-ID", {
+      day: "numeric",
+      month: "long",
+    });
+    const pesananHari = pesanan.filter(
+      (p) => p.tanggal === date.toISOString().split("T")[0],
+    );
+
+    return {
+      tgl,
+      total: pesananHari.reduce((sum, p) => sum + p.total, 0),
+      jumlah: pesananHari.length,
+    };
+  });
+
+  console.log(grafikData);
 
   return (
     <div className="dashboard-page">
@@ -146,7 +183,52 @@ const Dashboard = () => {
       {/* Dashboard Card */}
 
       {/* Dashboard Grafik */}
-      <div className="dashboard-chart"></div>
+      <div className="dashboard-chart">
+        <div className="dashboard-chart-card">
+          <h4>Pendapatan 7 Hari Terakhir</h4>
+          <ResponsiveContainer width="100%" height={300}>
+            <LineChart data={grafikData}>
+              <Line
+                type="monotone"
+                dataKey="total"
+                stroke="#2d49ff"
+                strokeWidth={2}
+                dot={{ r: 4, fill: "#2d49ff" }}
+              />
+              <XAxis dataKey="tgl" />
+              <YAxis tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
+              <CartesianGrid strokeDasharray="3 3" />
+              <Legend />
+              <Tooltip
+                formatter={(v) => [
+                  ` Rp${Number(v).toLocaleString("id-ID")}`,
+                  "Pendapatan",
+                ]}
+              />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+
+      <div className="dashboard-bar">
+        <div className="dashboard-chart-card">
+          <h4>Jumlah Pesanan 7 Hari Terakhir</h4>
+
+          <ResponsiveContainer width="100%" height={300}>
+            <BarChart
+              data={grafikData}
+              margin={{ top: 20, right: 20, left: 0, bottom: 5 }}
+            >
+              <Bar dataKey="jumlah" fill="#2d49ff" radius={[6, 6, 0, 0]} />
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="tgl" />
+              <YAxis />
+              <Tooltip />
+              <Legend />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
       {/* Dashboard Grafik */}
 
       {/* Dashboard Table */}

@@ -16,9 +16,17 @@ const Kategori = () => {
 
   const getProductCategories = async () => {
     setLoading(true);
+
+    // Cara Pertama untuk get data Menggunakan JWT di axios
+    const token = localStorage.getItem("token");
     try {
       const result = await axios.get(
         `${import.meta.env.VITE_API_URL}/jenis-produk`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        },
       );
       setCategories(result.data.data);
       //   console.log(categories);
