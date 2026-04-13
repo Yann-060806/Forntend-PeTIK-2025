@@ -1,6 +1,8 @@
 import axios from "axios";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import axiosInstance from "../../utils/axiosInstance";
+
 const AddProduk = () => {
   const navigate = useNavigate();
   const [namaProduk, setNamaProduk] = useState("");
@@ -21,7 +23,7 @@ const AddProduk = () => {
     setErrors({});
 
     try {
-      await axios.post(
+      await axiosInstance.post(
         `${import.meta.env.VITE_API_URL}/produk`,
         {
           nama_barang: namaProduk,
